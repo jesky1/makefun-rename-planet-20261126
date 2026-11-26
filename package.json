@@ -1,0 +1,1 @@
+{"description":"One funny new name for a planet for make.fun: Saturn becomes Baggage Claim, because its rings are a million suitcases circling forever","license":"MIT","name":"makefun-rename-planet-20261126","private":true,"scripts":{"start":"node main.ts","test":"node --test main.test.ts"},"type":"module","version":"1.0.0"}
