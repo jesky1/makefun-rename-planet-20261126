@@ -10,16 +10,22 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // lost-luggage carousel — billions of ice chunks circling forever, and the
 // punchline lands at the end: nobody ever collects theirs. No pun on
 // "Saturn" itself; the joke would fit no other planet, because only Saturn
-// wears the rings.
+// wears the rings. 115 characters, 117 bytes UTF-8 (one em dash).
 export const LINE =
   "Rename Saturn 'Baggage Claim' — its rings are a million suitcases circling forever and nobody ever collects theirs.";
 
 // The gate allows 1..200 characters and exactly one line: refuse to write
 // an invalid entry rather than ship a file the judge never sees. Also
 // refuse leading/trailing whitespace — a stray space would count against
-// the 200-character budget and look sloppy on the bounty page.
+// the 200-character budget and look sloppy on the bounty page. And refuse
+// a line that forgot its own job: it must name the planet and carry the
+// new name in quotes, or the judge has nothing to laugh at.
 if (LINE.length < 1 || LINE.length > 200 || LINE.includes("\n") || LINE !== LINE.trim()) {
   console.error(`invalid entry: ${LINE.length} chars`);
+  process.exit(1);
+}
+if (!LINE.includes("Saturn") || !LINE.includes("'Baggage Claim'")) {
+  console.error("invalid entry: must name Saturn and its new name");
   process.exit(1);
 }
 
